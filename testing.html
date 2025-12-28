@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>React Basics</title>
+  </head>
+  <body>
+    <div class="ecommerce"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+      function ProductDetails({ item, price, discountPrice, imageUrl }) {
+        return (
+          <>
+          <div><img src={imageUrl} width="200" height="200"/></div>
+            <div>
+              <p>{item}</p>
+            </div>
+            <div>
+              {discountPrice ? (
+                <s>
+                  <p>Price: ${price}</p>
+                </s>
+              ) : (
+                <p>Price: ${price}</p>
+              )}
+            </div>
+            <div>
+              {discountPrice && <p>Discounted Price: ${discountPrice}</p>}
+            </div>
+            <div>
+              <button>Add to Cart</button>
+            </div>
+          </>
+        );
+      }
+
+      function App() {
+        return (
+          <>
+            <ProductDetails item="Cotton Socks" price="10.90" discountPrice="5.45" imageUrl="cotton-socks.png" />
+            <ProductDetails item="Tennis balls" price="6.00" imageUrl="tennis-balls.png" />
+            <ProductDetails item="Plain T-Shirt" price="7.99" imageUrl="plain-t-shirt.png" />
+          </>
+        );
+      }
+
+      ReactDOM.createRoot(document.querySelector(".ecommerce")).render(
+        <App />
+      );
+    </script>
+  </body>
+</html>

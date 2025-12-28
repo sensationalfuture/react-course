@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Chatbot</title>
+  </head>
+  <body>
+    <div class="buttonstart"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/chatbot.js"></script>
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+      // components in REACT must start with a capital letter/Pascal Case
+      function ChatInput({ chatMessages, setChatMessages }) {
+        const [inputText, setInputText] = React.useState("");
+
+        function saveInputText(event) {
+          setInputText(event.target.value);
+        }
+
+        async function sendMessage() {
+          setInputText("");
+          const newChatMessages = [
+            ...chatMessages,
+            {
+              message: inputText,
+              sender: "user",
+              id: crypto.randomUUID(),
+            },
+          ];
+
+          setChatMessages(newChatMessages);
+
+          const response = await Chatbot.getResponseAsync(inputText);
+          setChatMessages([
+            ...newChatMessages,
+            {
+              message: response,
+              sender: "robot",
+              id: crypto.randomUUID(),
+            },
+          ]);
+        }
+
+        return (
+          <>
+            <input
+              placeholder="Send a message to Chatbot"
+              size={30}
+              value={inputText}
+              onChange={saveInputText}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
+                  sendMessage();
+                } else if (e.key === "Escape") {
+                  setInputText("");
+                }
+              }}
+            />
+            <button onClick={sendMessage}>Send</button>
+          </>
+        );
+      }
+
+      function ChatMessage({ message, sender }) {
+        // const message = props.message;
+        // const sender = props.sender; same thing, only on one line;
+        // EVEN SHORTER ON THE PARAMETER ITSELF const {message,sender} = props;
+        return (
+          <div>
+            {sender === "robot" && <img src="robot.png" width="50" />}
+            {message}
+            {sender === "user" && <img src="user.png" width="50" />}
+          </div>
+        );
+      }
+
+      function ChatMessages({ chatMessages }) {
+        return (
+          <>
+            {chatMessages.map((chatMessage) => {
+              return (
+                <ChatMessage
+                  message={chatMessage.message}
+                  sender={chatMessage.sender}
+                  key={chatMessage.id}
+                />
+              );
+            })}
+          </>
+        );
+      }
+
+      function App() {
+        const [chatMessages, setChatMessages] = React.useState([
+          { message: "Hello Chatbot!", sender: "user", id: "id1" },
+          { message: "Hello! How can I help you?", sender: "robot", id: "id2" },
+          { message: "can you get me todays date?", sender: "user", id: "id3" },
+          { message: "Today is December 26", sender: "robot", id: "id4" },
+        ]);
+        // Array destructuring:
+        // const chatMessages = array[0];
+        // const setChatMessages = array[1];
+        // const [chatMessages,setChatMessages] = array;
+        return (
+          <>
+            <ChatInput
+              chatMessages={chatMessages}
+              setChatMessages={setChatMessages}
+            />
+            <ChatMessages chatMessages={chatMessages} />
+          </>
+        );
+      }
+
+      ReactDOM.createRoot(document.querySelector(".buttonstart")).render(
+        <App />
+      );
+    </script>
+  </body>
+</html>

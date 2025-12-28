@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Display As You Type</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+      function InputDisplay({ inputString, setInputString }) {
+        function handleChange(event) {
+          setInputString(event.target.value);
+        }
+
+        return (
+          <>
+            <input value={inputString} onChange={handleChange} placeholder="Type Here" />
+          </>
+        );
+      }
+
+      function ResetButton({ setInputString }) {
+        return (
+            <button onClick={() => setInputString("")}>Reset</button>);
+      }
+
+      function ExampleButton({ setInputString }) {
+        return (
+            <button onClick={() => setInputString("Hello World!")}>Example</button>);
+      }
+
+      function ChangeDisplay({ inputString, setInputString }) {
+        return (
+          <>
+            <p>{inputString}</p>
+          </>
+        );
+      }
+
+      function App() {
+        const [inputString, setInputString] = React.useState("");
+        return (
+          <>
+            <InputDisplay
+              inputString={inputString}
+              setInputString={setInputString}
+            />
+            <ResetButton setInputString={setInputString}/>
+            <ExampleButton setInputString={setInputString}/>
+            <ChangeDisplay
+              inputString={inputString}
+              setInputString={setInputString}
+              />
+          </>
+        );
+      }
+
+      const container = document.querySelector(".js-container");
+      ReactDOM.createRoot(container).render(<App />);
+    </script>
+  </body>
+</html>

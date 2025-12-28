@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Button Project</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+
+    <script type="text/babel">
+
+      function Count({ timesClicked, setTimesClicked }) {
+
+        const handleClick = () => setTimesClicked(timesClicked + 1);
+        const timeText = timesClicked === 1 ? 'time' : 'times';
+
+        return (
+          <button onClick={handleClick}>
+            Clicked {timesClicked} {timeText}
+          </button>
+        );
+      }
+
+      function Reset({setTimesClicked }) {
+        return (<button onClick={() => setTimesClicked(0)}>Reset</button>);
+      }
+
+
+      function App() {
+        const [timesClicked, setTimesClicked] = React.useState(0);
+        return (
+          <>
+            <Count
+              timesClicked={timesClicked}
+              setTimesClicked={setTimesClicked}
+            />
+            <Count
+              timesClicked={timesClicked}
+              setTimesClicked={setTimesClicked}
+            />
+            <Reset setTimesClicked={setTimesClicked} />
+          </>
+        );
+      }
+
+      const container = document.querySelector(".js-container");
+      ReactDOM.createRoot(container).render(<App />);
+    </script>
+  </body>
+</html>

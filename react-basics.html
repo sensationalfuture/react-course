@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+    <!--the head section does not show anything on the actual webpage-->
+  <head>
+    <title>React Basics</title>
+  </head>
+    <!-- the body section alters what is shown on the webpage -->
+  <body>
+    <!-- we usually create HTML elements first and then use JavaScript to manipulate them at the bottom of the body -->
+     <!-- this is a container we give REACT to keep things isolated -->
+    <div class="js-container"></div>
+    <div id="displaycost"></div>
+    <div id="date"></div>
+    <div id="time"></div>
+
+    <!-- These are the REACT and REACT DOM libraries need to be used.-->
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <!-- Babel is a JavaScript compiler that converts JSX to regular JavaScript -->
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <!-- Load external libraries -->
+    <script src="https://unpkg.com/supersimpledev/dayjs.js"></script>
+    <!-- This sets up and uses REACT -->
+    <script type="text/babel">
+        // able to use javaScript expressions inside of JSX using {}, create a div with a paragraph and a button
+      const div = (
+        <div>
+            <p>This is a paragraph, Number: {Math.PI}</p>
+            <button>Click Me!</button>
+        </div>
+      );
+
+      const container = document.querySelector('.js-container');
+      ReactDOM.createRoot(container).render(div);
+    </script>
+    <script type="text/babel">
+        const shippingCost = 5;
+
+        const productCost = (1 * 10) +  (2 * 8);
+        console.log(productCost);
+
+        const displayCost = (
+            <div>
+                <p>Product Cost: ${productCost}</p>
+                <p>Shipping Cost: ${shippingCost}</p>
+                <p>Total Cost: ${productCost + shippingCost}</p>
+                <button>Buy Now</button>
+            </div>
+        );
+        ReactDOM.createRoot(document.getElementById('displaycost')).render(displayCost);
+    </script>
+    <script type="text/babel">
+        const date = dayjs().format('MMMM D, YYYY, h:mm A, dddd');
+
+        console.log(date);
+
+        const displayData = (
+            <div>
+                <p>Today's date is: {date}</p>
+            </div>
+        );
+
+        ReactDOM.createRoot(document.getElementById("date")).render(displayData);
+    </script>
+    <script type="text/babel">
+        const root = ReactDOM.createRoot(document.getElementById("time"));
+
+        setInterval(() => {
+            const time = dayjs().format('HH:mm:ss');
+            const displayTime = (
+                <div>
+                    <p>Current Time:{time}</p>
+                </div>
+            );
+            root.render(displayTime)
+            
+        }, 1000);
+
+    </script>
+  </body>
+</html>
