@@ -1,7 +1,7 @@
 import RobotProfileImage from "../assets/robot.png";
 import UserProfileImage from "../assets/user.png";
 
-export function ChatMessage({ message, sender }) {
+export default function ChatMessage({ message, sender }) {
   // const message = props.message;
   // const sender = props.sender; same thing, only on one line;
   // EVEN SHORTER ON THE PARAMETER ITSELF const {message,sender} = props;
